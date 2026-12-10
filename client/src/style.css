@@ -1,0 +1,54 @@
+:root {
+  color-scheme: dark;
+  font-family: "Courier Prime", "Courier New", monospace;
+  background: #06090e;
+  color: #ccd0d2;
+}
+* { box-sizing: border-box; }
+body { margin: 0; overflow: hidden; }
+#screen, #world, #interface { position: fixed; inset: 0; }
+#interface { pointer-events: none; }
+canvas, .logo, .art-button img { display: block; image-rendering: pixelated; }
+.logo-stack {
+  --unit: min(0.29vw, 0.32vh, 3px);
+  position: absolute;
+  left: 27%; top: 51%; transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center;
+  gap: calc(4 * var(--unit)); pointer-events: auto;
+}
+.logo { width: calc(133 * var(--unit)); height: auto; margin-bottom: calc(6 * var(--unit)); }
+.art-button {
+  position: relative; display: block; width: calc(72 * var(--unit)); padding: 0;
+  border: 0; background: transparent; cursor: pointer; touch-action: manipulation;
+  transition: transform 155ms ease-out; -webkit-tap-highlight-color: transparent;
+}
+.art-button img { width: 100%; height: auto; pointer-events: none; }
+.art-button:disabled { opacity: 0.37; cursor: default; }
+@media (hover: hover) { .art-button:enabled:hover { transform: scale(1.06); } }
+.art-button:focus-visible { transform: scale(1.06); }
+.art-button:enabled:active { transform: scale(0.96); transition-duration: 55ms; }
+:focus-visible { outline: 1px dashed #abbac4; outline-offset: 4px; }
+dialog, .placeholder {
+  pointer-events: auto; color: #c1c8ce;
+  font-size: 15px; line-height: 1.5;
+}
+dialog {
+  width: min(350px, calc(100% - 32px)); max-height: calc(100dvh - 32px);
+  padding: 24px 28px; border: 1px solid #424951;
+  background: #0e1218;
+}
+dialog::backdrop { background: rgb(2 4 8 / 78%); }
+h1 { margin: 0 0 20px; font-size: 21px; font-weight: 500; letter-spacing: 0.055em; }
+dialog label { display: block; margin: 14px 0; }
+dialog output { float: right; color: #9ca7b0; }
+input { accent-color: #a8b7c0; }
+input[type=range] { width: 100%; display: block; margin: 6px 0 0; }
+dialog .switch-row { display: flex; justify-content: space-between; align-items: center; }
+.text-button { font: inherit; color: inherit; padding: 6px 14px; border: 1px solid #59646d; background: #171c22; cursor: pointer; }
+dialog .text-button { margin-top: 12px; }
+.text-button:hover { background: #293039; }
+.placeholder { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; width: 90%; }
+.still .art-button { transition: none; }
+@media (max-aspect-ratio: 9/10) {
+  .logo-stack { left: 40%; top: 63%; --unit: min(0.52vw, 0.29vh, 3px); }
+}
